@@ -51,6 +51,7 @@ Precisa de: Windows 10/11 64-bit, uma GPU com Vulkan, ~12 GB livres, 8 GB de RAM
    `Arquivos de Programas`.
 2. **Coloque o jogo numa pasta**: a ROM `.3ds` descriptografada e, na mesma pasta, o update v1.2.0 `.cia` e o DLC
    `.cia` (também descriptografados; o update é recomendado, o DLC é opcional).
+   **Vozes em japonês:** a ROM com o patch de *undub* funciona do mesmo jeito (é a ROM com que o port foi testado).
 3. **Abra `SMTIV_PC.exe`** (dois cliques). Na primeira vez ele abre direto na aba **Instalação**:
    1. **O que instalar**: escolha uma das 9 opções (abaixo).
    2. **O jogo**: clique em **Escolher ROM...**; ele confere se é a ROM certa e descriptografada e se o update e o DLC
