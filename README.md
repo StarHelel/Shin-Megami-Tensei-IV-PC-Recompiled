@@ -161,5 +161,5 @@ Veja [`docs/dev/HANDOFF.md`](docs/dev/HANDOFF.md) para o que foi verificado no j
 - **Ícones Xbox / PlayStation**: pacotes Xbox_UI.pak e PS4_UI.pak do GameBanana, dos seus autores.
 - **Vulkan headers**: Khronos (Apache-2.0 / MIT).
 
-As fontes estão listadas em [`NOTICE.md`](NOTICE.md); mudanças em arquivos de terceiros, em
+Créditos completos de todo conteúdo de terceiros em [`CREDITS.md`](CREDITS.md); as fontes e licenças, em [`NOTICE.md`](NOTICE.md); mudanças em arquivos de terceiros, em
 [`docs/UPSTREAM.md`](docs/UPSTREAM.md). Licença MIT ([`LICENSE`](LICENSE)) para o código deste projeto.
