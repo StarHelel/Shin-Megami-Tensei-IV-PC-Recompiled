@@ -1,0 +1,116 @@
+-------------------------------------------------------------------
+  _____            _                 _                    _       
+ | ____|__ _ _   _(_)_ __   ___     / \   _ __ ___   __ _| | __ _ 
+ |  _| / _` | | | | | '_ \ / _ \   / _ \ | '_ ` _ \ / _` | |/ _` |
+ | |__| (_| | |_| | | |_) |  __/  / ___ \| | | | | | (_| | | (_| |
+ |_____\__, |\__,_|_| .__/ \___| /_/   \_\_| |_| |_|\__,_|_|\__,_|
+          |_|       |_|                                           
+-------------------------------------------------------------------
+
+Jogo: Shin Megami Tensei IV
+Sistema: 3DS
+Categoria: JRPG
+Jogadores: 1
+Desenvolvedora: Atlus
+Distribuidora: Atlus USA
+Data de lançamento original: 16 de julho de 2013
+Data de inicio do projeto de tradução: 24 de março de 2021
+Data de lançamento ao público (Ver. 1.0): 30 de dezembro de 2023
+
+-------------------------------------------------------------------
+
+Líder do projeto:
+Zeros7
+
+Equipe de tradução:
+AceDefective
+alliekya
+Castaway
+flancatto
+Guin
+Haikiryu
+Silver
+Syn
+Tequila Sunset
+Vic
+xtremegat
+
+Equipe de revisão:
+deuce
+ElevenWAV Violeta
+Hyan
+JackieDesgrace
+Nicki Wazolski
+Nova
+Verhalt
+zix65
+
+Equipe de edição de imagem e vídeo:
+ElevenWAV Violeta
+Zeros7
+
+Beta Tester:
+Jorge padarias
+Madruga
+clovesasd
+Erick
+Felipow
+Jeffil
+Marsh Touchdown
+NinjaX
+PHSticks
+Siquie
+smokejiro o entregador de gás
+Torrente
+
+Colaboradores:
+Monochrom
+Megaflan
+Fan Translations International
+Hareon
+Elite dos Quatro Traduções
+Linkmadao
+Brazil Alliance
+Larie
+Velvet Association
+matheusito
+Magall
+Shin Megami Tensei Brasil
+Grindingcast - O podcast de RPG
+
+-------------------------------------------------------------------
+
+Como instalar a tradução:
+Siga o tutorial de PATCHMOD referente o seu método para jogar: https://e4t.com.br/guias/tutoriais/
+OBS1: No Método PatchMOD – Citra, o arquivo code.ips também deve ser copiado assim como o romfs.
+OBS2: Caso você queira aplicar na versão Europeia do jogo, você deve renomear a pasta com o titleID americano para o titleID europeu do jogo e remover o code.ips
+OBS3: NÃO ATUALIZE O SEU JOGO. A tradução deve ser aplicada na versão 1.0 do jogo. Atualizar o jogo fará com que o patch tenha crashs.
+
+-------------------------------------------------------------------
+
+Futuras atualizações:
+
+- Cutscenes reeditadas para remover borrões e retângulos pretos (ainda é possível aproveitar completamente o patch sem nenhum problema)
+- Versão Undub (é possível jogar com as vozes japonesas, porém as cutscenes estarão dubladas em Inglês, uma atualização futura irá implementar as cutscenes dublado em japonês)
+- Suporte para o pack de texturas em HD (exclusivo de emulador)
+
+-------------------------------------------------------------------
+
+Problemas já conhecido (ainda sem solução/condição):
+
+- DLCs sem tradução (por enquanto não é possível reinserir a tradução nos arquivos da DLC, mas ainda é possível jogar o conteúdo em inglês com a tradução aplicada)
+- A tradução aplicada na versão Europeia só funcionará parcialmente (É recomendado aplicar a tradução na versão americana do jogo, mas ainda é possível jogá-la na versão europeia com poucos textos em inglês)
+
+-------------------------------------------------------------------
+
+Redes sociais:
+
+Facebook: https://www.facebook.com/EquipeAmalaBR
+
+Twitter: https://twitter.com/EquipeAmalaBR
+
+Youtube: https://www.youtube.com/channel/UCUEMCTwDcd6B3mV5VL-bJsg
+
+Discord: https://discord.gg/xNBtcHgN4S
+
+Nosso principal meio de contato é o Discord!
