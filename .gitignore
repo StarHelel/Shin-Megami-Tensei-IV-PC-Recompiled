@@ -44,7 +44,7 @@ rom_path.txt
 
 # [MIKADO] T130: translations are the player's own downloads, and what the port makes of them derives from the game
 /translations/*
-!/translations/LEIA-ME.md
+!/translations/README.md
 # [MIKADO] T153: the PT-BR translation (Equipe Amala) ships with the port, by the user's choice; what the port makes
 # of it (port/: its code moved onto the update, its textures redrawn over the HD pack) derives from the game
 !/translations/Shin Megami Tensei IV PT-BR v1.0/

@@ -1,70 +1,70 @@
-# Créditos
+# Credits
 
-Mikado é um projeto de fãs, sem relação com ATLUS, SEGA, Nintendo ou NVIDIA. Todo conteúdo de terceiros pertence aos
-seus autores; os arquivos incluídos aqui estão com as licenças e créditos deles. Se você é autor de algo listado e
-quer outro crédito, ou quer que o conteúdo seja removido, abra uma *issue*.
+Mikado is a fan project, not affiliated with ATLUS, SEGA, Nintendo or NVIDIA. All third-party content belongs to its
+authors; the files included here keep their licenses and credits. If you are the author of something listed here and
+want a different credit, or want it removed, please open an *issue*.
 
-## O jogo
+## The game
 
-- **Shin Megami Tensei IV** © ATLUS / SEGA. *Shin Megami Tensei* é marca da ATLUS. Nenhum arquivo do jogo está neste
-  repositório: cada jogador compila o port a partir da própria cópia.
-- **Ícone do `SMTIV_PC.exe`** (`launcher/assets/icon.ico`, `icon.png`): arte oficial de *Shin Megami Tensei IV*
-  © ATLUS.
+- **Shin Megami Tensei IV** © ATLUS / SEGA. *Shin Megami Tensei* is a trademark of ATLUS. No game files are in this
+  repository: each player builds the port from their own copy.
+- **The `SMTIV_PC.exe` icon** (`launcher/assets/icon.ico`, `icon.png`): official *Shin Megami Tensei IV* art © ATLUS.
 
-## O port
+## The port
 
-- **[smt4-recomp](https://github.com/Invictus-potens/smt4-recomp)**, de felip (Invictus-potens), MIT: o projeto de
-  onde o Mikado partiu (builder, overrides, launcher, ferramentas de assets).
-- **[Zakuro](https://github.com/fearkov/zakuro)**, de fearkov, MIT: o runtime que reimplementa o 3DS (kernel,
-  serviços, PICA200 → Vulkan, áudio, entrada). Em `third_party/zakuro/`.
-- **[3dsrecomp](https://github.com/fearkov/3dsrecomp)**, de fearkov: o recompilador estático (ARM → C), baixado na hora
-  do build e nunca redistribuído.
-- Código do Mikado: feito quase todo com IA (Claude, via Claude Code), dirigido e testado por StarHelel. Licença MIT.
+- **[smt4-recomp](https://github.com/Invictus-potens/smt4-recomp)** by felip (Invictus-potens), MIT: the project
+  Mikado started from (builder, overrides, launcher, asset tools).
+- **[Zakuro](https://github.com/fearkov/zakuro)** by fearkov, MIT: the runtime reimplementing the 3DS (kernel,
+  services, PICA200 → Vulkan, audio, input). In `third_party/zakuro/`.
+- **[3dsrecomp](https://github.com/fearkov/3dsrecomp)** by fearkov: the static recompiler (ARM → C), fetched at build
+  time and never redistributed.
+- Mikado's code: made almost entirely with AI (Claude, through Claude Code), directed and tested by StarHelel. MIT
+  license.
 
 ## NVIDIA DLSS
 
-Este programa usa o **NVIDIA DLSS SDK** e o **NVIDIA Streamline SDK 2.14.16** © NVIDIA Corporation. NVIDIA, RTX e DLSS
-são marcas da NVIDIA Corporation.
+This program uses the **NVIDIA DLSS SDK** and the **NVIDIA Streamline SDK 2.14.16** © NVIDIA Corporation. NVIDIA, RTX
+and DLSS are trademarks of NVIDIA Corporation.
 
-- DLLs incluídas sem modificação em `third_party/streamline/bin/x64/` (`sl.interposer.dll`, `sl.common.dll`,
-  `sl.dlss.dll`, `nvngx_dlss.dll`, `NvLowLatencyVk.dll`) e headers em `third_party/streamline/include/`.
-- Licenças: `third_party/streamline/license.txt` (Streamline, MIT), `third_party/streamline/3rd-party-licenses.md`,
-  `third_party/streamline/bin/x64/nvngx_dlss.license.txt` e `reflex.license.txt` (NVIDIA RTX SDKs).
+- DLLs included unmodified in `third_party/streamline/bin/x64/` (`sl.interposer.dll`, `sl.common.dll`, `sl.dlss.dll`,
+  `nvngx_dlss.dll`, `NvLowLatencyVk.dll`), headers in `third_party/streamline/include/`.
+- Licenses: `third_party/streamline/license.txt` (Streamline, MIT), `third_party/streamline/3rd-party-licenses.md`,
+  `third_party/streamline/bin/x64/nvngx_dlss.license.txt` and `reflex.license.txt` (NVIDIA RTX SDKs).
 
-## Tradução PT-BR v1.0 — Equipe Amala
+## PT-BR translation v1.0 — Equipe Amala
 
-Incluída em `translations/Shin Megami Tensei IV PT-BR v1.0/`, lançada em 30/12/2023. Créditos da equipe (do
-`Leia isso.txt` dela):
+Included in `translations/Shin Megami Tensei IV PT-BR v1.0/`, released on 2023-12-30. The team's credits (from its
+`Leia isso.txt`):
 
-- **Líder do projeto:** Zeros7
-- **Tradução:** AceDefective, alliekya, Castaway, flancatto, Guin, Haikiryu, Silver, Syn, Tequila Sunset, Vic,
+- **Project lead:** Zeros7
+- **Translation:** AceDefective, alliekya, Castaway, flancatto, Guin, Haikiryu, Silver, Syn, Tequila Sunset, Vic,
   xtremegat
-- **Revisão:** deuce, ElevenWAV Violeta, Hyan, JackieDesgrace, Nicki Wazolski, Nova, Verhalt, zix65
-- **Edição de imagens e vídeo:** ElevenWAV Violeta, Zeros7
+- **Review:** deuce, ElevenWAV Violeta, Hyan, JackieDesgrace, Nicki Wazolski, Nova, Verhalt, zix65
+- **Image and video editing:** ElevenWAV Violeta, Zeros7
 - **Beta testers:** Jorge padarias, Madruga, clovesasd, Erick, Felipow, Jeffil, Marsh Touchdown, NinjaX, PHSticks,
   Siquie, smokejiro o entregador de gás, Torrente
-- **Colaboradores:** Monochrom, Megaflan, Fan Translations International, Hareon, Elite dos Quatro Traduções,
+- **Collaborators:** Monochrom, Megaflan, Fan Translations International, Hareon, Elite dos Quatro Traduções,
   Linkmadao, Brazil Alliance, Larie, Velvet Association, matheusito, Magall, Shin Megami Tensei Brasil, Grindingcast
-- **Discord da equipe:** https://discord.gg/xNBtcHgN4S
+- **The team's Discord:** https://discord.gg/xNBtcHgN4S
 
-## Texturas e ícones
+## Textures and icons
 
-- **Texturas HD "SMT IV HD" 1.3** (formato Citra / Azahar): dos seus autores. Não estão no repositório; o instalador as
-  baixa.
-- **Ícones de Xbox / PlayStation**: os pacotes "Xbox UI" (`Xbox_UI.pak`) e "PS4 UI" (`PS4_UI.pak`), mods do GameBanana
-  feitos para *Shin Megami Tensei III: Nocturne HD Remaster*, dos seus autores. Incluídos em `tools/padicons/packs/`;
-  o port tira deles os símbolos dos botões.
+- **"SMT IV HD" 1.3 HD textures** (Citra / Azahar format): by their authors. Not in the repository; the installer
+  downloads them.
+- **Xbox / PlayStation icons**: the "Xbox UI" (`Xbox_UI.pak`) and "PS4 UI" (`PS4_UI.pak`) packs, GameBanana mods made
+  for *Shin Megami Tensei III: Nocturne HD Remaster*, by their authors. Included in `tools/padicons/packs/`; the port
+  takes the button symbols from them.
 
-## Outros
+## Others
 
-- **[Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers)** © The Khronos Group, Apache-2.0 OR MIT, em
+- **[Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers)** © The Khronos Group, Apache-2.0 OR MIT, in
   `third_party/vulkan/`.
-- **Crates Rust** (`Cargo.lock`): as licenças de cada uma, a maioria MIT / Apache-2.0, entre elas
-  [egui / eframe](https://github.com/emilk/egui) e [gilrs](https://gitlab.com/gilrs-project/gilrs) no launcher.
-- **MinGW-w64 GCC** (MSYS2), usado na compilação: GPL com exceção de runtime.
-- Referências (sem código copiado): Monado (recompilação de Xenoblade Chronicles DE), Citra / Azahar (formato e hash dos
-  pacotes de textura), melonDS (layouts de tela), a decompilação de Ocarina of Time 3D do zeldaret, TriAevum,
-  MM3D-PC e a lista Recompendium.
+- **Rust crates** (`Cargo.lock`): each under its own license, mostly MIT / Apache-2.0, among them
+  [egui / eframe](https://github.com/emilk/egui) and [gilrs](https://gitlab.com/gilrs-project/gilrs) in the launcher.
+- **MinGW-w64 GCC** (MSYS2), used for the build: GPL with the runtime exception.
+- References (no code copied): Monado (the Xenoblade Chronicles DE recompilation), Citra / Azahar (texture pack format
+  and hashing), melonDS (screen layouts), zeldaret's Ocarina of Time 3D decompilation, TriAevum, MM3D-PC and the
+  Recompendium list.
 
-Detalhes de licenças e origens em [`NOTICE.md`](NOTICE.md); mudanças em arquivos de terceiros, em
+License and origin details in [`NOTICE.md`](NOTICE.md); changes to third-party files in
 [`docs/UPSTREAM.md`](docs/UPSTREAM.md).

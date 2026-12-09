@@ -1,166 +1,171 @@
-# Mikado — Shin Megami Tensei IV para PC
+# Mikado — Shin Megami Tensei IV for PC
+
+**English** | [Português (Brasil)](README.pt-BR.md)
 
 > [!IMPORTANT]
-> **Projeto feito quase inteiramente com IA** (Claude, via Claude Code), dirigido e testado por um humano. Compartilhado
-> como está; use por sua conta.
+> **This project was made almost entirely with AI** (Claude, through Claude Code), directed and tested by a human.
+> Shared as is; use it at your own risk.
 
-**Mikado** é um port nativo para Windows de *Shin Megami Tensei IV* (Nintendo 3DS, EUA) feito por **recompilação
-estática**: o código ARM do jogo é traduzido para C antes da execução ([3dsrecomp](https://github.com/fearkov/3dsrecomp))
-e compilado para o seu PC, com o [Zakuro](https://github.com/fearkov/zakuro) reimplementando o sistema do 3DS (kernel,
-serviços, GPU PICA200 → Vulkan, som). Não é um emulador interpretando o jogo. Ele parte do
-[smt4-recomp](https://github.com/Invictus-potens/smt4-recomp), como o Monado partiu do LASRecomp.
+**Mikado** is a native Windows port of *Shin Megami Tensei IV* (Nintendo 3DS, USA) made by **static recompilation**:
+the game's ARM code is translated to C ahead of time ([3dsrecomp](https://github.com/fearkov/3dsrecomp)) and compiled
+for your PC, with [Zakuro](https://github.com/fearkov/zakuro) reimplementing the 3DS system (kernel, services, PICA200
+GPU → Vulkan, sound). It is not an emulator interpreting the game. It builds on
+[smt4-recomp](https://github.com/Invictus-potens/smt4-recomp), the way Monado built on LASRecomp.
 
 > [!NOTE]
-> **Nenhum arquivo do jogo está incluído.** Você precisa da sua própria cópia, legalmente obtida e já descriptografada.
-> Instruções de como obter ou descriptografar o jogo **não** serão fornecidas. Tudo o que o build gera (`code/`, o
-> programa, os pacotes de ícones) contém dados do jogo: **nunca publique nem compartilhe**.
+> **No game files are included.** You need your own legally obtained, decrypted copy. Instructions on how to obtain or
+> decrypt the game will **not** be provided. Everything the build makes (`code/`, the program, the icon packs) holds
+> game data: **never publish or share it**.
 
-## Regras de uso
+## Rules of use
 
-- Somente a sua própria cópia: `.3ds`/`.cci` descriptografado de *Shin Megami Tensei IV* (EUA, `00040000000E5C00`),
-  mais o update `.cia` (v1.2.0) e o DLC `.cia`, também descriptografados.
-- **Nunca publique ou compartilhe**: o jogo em qualquer formato, chaves, arquivos extraídos, código gerado, saves,
-  pacotes de textura/ícones feitos a partir do jogo, nem o pacote HD que o instalador baixou.
-- Projeto de fãs, sem afiliação com Atlus, SEGA ou Nintendo. A licença MIT cobre só este código.
-- As regras completas (a "constituição") estão em [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- Only your own copy: a decrypted `.3ds`/`.cci` of *Shin Megami Tensei IV* (USA, `00040000000E5C00`), plus the
+  update `.cia` (v1.2.0) and the DLC `.cia`, also decrypted.
+- **Never publish or share**: the game in any form, keys, extracted files, generated code, saves, texture/icon packs
+  made from the game, or the HD pack the installer downloaded.
+- A fan project, not affiliated with Atlus, SEGA or Nintendo. The MIT license covers only this code.
+- The full rules (the "constitution") are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-## O que este port acrescenta
+## What this port adds
 
-| Recurso | Como |
+| Feature | How |
 |---|---|
-| **Update v1.2.0 e todas as DLCs** | O código **do update** é o recompilado (detectado ao lado da ROM); as 17 DLCs são carregadas da mesma pasta. Os endereços dos overrides foram remapeados v1.0 → v1.2.0 e verificados (`tools/build/src/version.rs`). |
-| **Texturas HD** | `tools/install_hd_pack.ps1` liga o pacote "SMT IV HD" (formato Citra) à pasta de mods, sem copiar. |
-| **Ícones de Xbox / PlayStation** | `tools/padicons/make_icons.py` troca as letras A/B/X/Y/L/R dos prompts pelos símbolos do controle (Xbox: B/A/Y/X, LB/RB; PS: ○/×/△/□, L1/R1) a partir dos pacotes `.pak` que você baixou; escolhidos automaticamente pelo controle conectado. |
-| **Resolução interna** | 720p, 1080p, 1440p e 4K, ou 1x a 9x a do 3DS. O 3DS só escala por números inteiros (400x240 × N): 720p, 1440p e 4K são exatos; 1080p renderiza 2000x1200 e reduz (supersampling). Com o widescreen 16:9: 1281x720, 2135x1200, 2562x1440, 3843x2160. |
-| **NVIDIA DLSS 4 / 4.5** | Só GPUs RTX. Modos DLAA (100%), Qualidade (67%), Equilibrado (58%) e Desempenho (50%); modelo DLSS 4.5 (preset M) ou DLSS 4 (preset K). O jogo desenha a tela de cima numa fração da resolução da tela, com jitter, e o DLSS reconstrói em resolução nativa usando a profundidade e vetores de movimento por objeto. Com o DLSS ligado, a resolução interna é ignorada. As DLLs do Streamline vêm no port (`third_party\streamline\bin\x64`) e o instalador as copia para junto do jogo. |
-| **Exit Game** | Parte das "Novas Implementações" (desligado nas opções sem elas). O jogo ganhou como sair dele, nos próprios menus: **Exit Game** abaixo de Add-On Content no menu título e um botão **Exit Game** à direita de Play Log no menu Burroughs (com a tradução PT-BR: **Sair do Jogo**), no mesmo estilo dos outros itens (o ícone é o de Save/Load com a seta para a direita). Veja `docs/EXIT.md`. |
-| **Traduções** | Pasta `translations\` com traduções no formato do Luma3DS (ex.: a PT-BR). A aba **Traduções** do launcher escolhe e prepara a tradução: o `code.ips` dela, feito para o jogo sem update, é movido para o código do update v1.2.0 (os textos que ficam no código e as tabelas de ponteiros), e as texturas traduzidas são redesenhadas sobre o pacote HD (arte HD, texto traduzido ampliado, fontes letra por letra), com os ícones de Xbox / PS por cima. |
-| **30 / 60 / 120 FPS + V-Sync** | O jogo continua a 30 e na velocidade normal; 60 e 120 desenham 1 ou 3 quadros intermediários (interpolação geométrica do Zakuro, generalizada para 3 fases). V-Sync liga/desliga. Com V-Sync ligado, 120 exige monitor de 120 Hz+ (num de 60 Hz o port mostra 60 e avisa); com V-Sync desligado funciona em qualquer monitor. |
-| **Tela dupla adaptada ao PC** | Novo layout **Overlay** (padrão): a tela de cima ocupa a janela e a de baixo fica num canto, com tamanho (15–100 %) e posição ajustáveis; **F7** ou **L3** escondem/mostram. Também: tela grande + pequena ao lado (tamanho/posição ajustáveis), lado a lado, empilhadas, só uma tela. **F9** troca de layout. |
+| **Update v1.2.0 and all DLC** | The **update's** code is the one recompiled (found next to the ROM); the 17 DLCs load from the same folder. The overrides' addresses were remapped v1.0 → v1.2.0 and checked (`tools/build/src/version.rs`). |
+| **HD textures** | The installer downloads the "SMT IV HD" pack (Citra format) into the mods folder; `tools/install_hd_pack.ps1` links a pack you already have, without copying. |
+| **Xbox / PlayStation icons** | `tools/padicons/make_icons.py` swaps the A/B/X/Y/L/R letters in the prompts for the controller's symbols (Xbox: B/A/Y/X, LB/RB; PS: ○/×/△/□, L1/R1) from the bundled `.pak` packs; picked automatically from the connected controller. |
+| **Internal resolution** | 720p, 1080p, 1440p and 4K, or 1x to 9x the 3DS's. The 3DS only scales by whole numbers (400x240 × N): 720p, 1440p and 4K are exact; 1080p renders 2000x1200 and scales down (supersampling). With 16:9 widescreen: 1281x720, 2135x1200, 2562x1440, 3843x2160. |
+| **NVIDIA DLSS 4 / 4.5** | RTX GPUs only. DLAA (100%), Quality (67%), Balanced (58%) and Performance (50%) modes; DLSS 4.5 (preset M) or DLSS 4 (preset K) model. The game draws the top screen at a fraction of the screen's resolution, with jitter, and DLSS rebuilds it at native resolution from depth and per-object motion vectors. With DLSS on, the internal resolution is ignored. The Streamline DLLs ship with the port (`third_party\streamline\bin\x64`) and the installer copies them next to the game. |
+| **Exit Game** | Part of the "New features" (off in the options without them). The game gets a way out in its own menus: **Exit Game** under Add-On Content in the title menu and an **Exit Game** button right of Play Log in the Burroughs menu (with the PT-BR translation: **Sair do Jogo**), in the same style as the other items (the icon is Save/Load's with the arrow pointing right). See `docs/EXIT.md`. |
+| **Translations** | A `translations\` folder with translations in Luma3DS's layout (e.g. the bundled PT-BR). The launcher's **Translations** tab picks and prepares one: its `code.ips`, made for the game without the update, is moved onto the v1.2.0 update's code (the texts kept in the code and the pointer tables), and the translated textures are redrawn over the HD pack (HD art, the translated text upscaled, fonts letter by letter), with the Xbox / PS icons on top. |
+| **30 / 60 / 120 FPS + V-Sync** | The game keeps running at 30 and at normal speed; 60 and 120 draw 1 or 3 in-between frames (Zakuro's geometric interpolation, generalized to 3 phases). V-Sync on/off. With V-Sync on, 120 needs a 120 Hz+ monitor (on a 60 Hz one the port shows 60 and says so); with V-Sync off it works on any monitor. |
+| **Dual screens fitted to a PC** | A new **Overlay** layout (default): the top screen fills the window and the bottom one sits in a corner, its size (15–100 %) and position adjustable; **F7** or **L3** hide/show it. Also: large + small screen side by side (size/position adjustable), side by side, stacked, one screen only. **F9** switches layouts. |
 
-Pesquisa por trás dos layouts: os emuladores de tela dupla (Citra/Azahar "Large Screen" com proporção ajustável,
-melonDS "Hybrid", troca rápida de telas) mostram que, num monitor 16:9, empilhar as telas desperdiça quase metade da
-área. Em SMT IV a tela de baixo mostra o mapa e menus de toque, então ela fica visível por padrão num canto, sem
-roubar espaço da de cima, e some com um botão.
+The research behind the layouts: dual-screen emulators (Citra/Azahar "Large Screen" with an adjustable ratio, melonDS
+"Hybrid", quick screen swap) show that on a 16:9 monitor stacking the screens wastes almost half the area. In SMT IV
+the bottom screen shows the map and touch menus, so it stays visible in a corner by default, without taking space
+from the top one, and hides with one button.
 
-## Instalação
+## Install
 
-Precisa de: Windows 10/11 64-bit, uma GPU com Vulkan, ~12 GB livres, 8 GB de RAM e internet na primeira vez.
+Needs: Windows 10/11 64-bit, a GPU with Vulkan, ~12 GB free, 8 GB of RAM and internet the first time.
 
-1. **Extraia o zip do port** numa pasta sua, por exemplo `C:\Jogos\Mikado`. Evite pastas sincronizadas (OneDrive) e
-   `Arquivos de Programas`.
-2. **Coloque o jogo numa pasta**: a ROM `.3ds` descriptografada e, na mesma pasta, o update v1.2.0 `.cia` e o DLC
-   `.cia` (também descriptografados; o update é recomendado, o DLC é opcional).
-   **Vozes em japonês:** a ROM com o patch de *undub* funciona do mesmo jeito (é a ROM com que o port foi testado).
-3. **Abra `SMTIV_PC.exe`** (dois cliques). Na primeira vez ele abre direto na aba **Instalação**:
-   1. **O que instalar**: escolha uma das 9 opções (abaixo).
-   2. **O jogo**: clique em **Escolher ROM...**; ele confere se é a ROM certa e descriptografada e se o update e o DLC
-      estão na pasta.
-   3. **Verificação do PC**: ele confere o que a opção precisa (Rust, o compilador C do MSYS2, Git, Python, Vulkan,
-      `winget`, `curl`/`tar` do Windows, a placa NVIDIA RTX para o DLSS) e marca o que já está ok e o que será
-      instalado.
-   4. **Instalar**: instala o que falta pelo `winget`, baixa as texturas HD, compila o jogo (20 a 40 minutos na
-      primeira vez, com barra de progresso) e prepara as partes escolhidas. Se algo der errado, ele diz o que fazer e
-      abre o log. O Windows pode pedir permissão.
-4. Pronto: o botão **JOGAR** inicia o jogo. Nas próximas vezes, abra o `SMTIV_PC.exe` de novo. No jogo, **Esc** abre o
-   menu do Zakuro. Para trocar de opção depois, volte à aba **Instalação** e instale de novo (só o que falta é feito).
+1. **Download `SMTIV_PC-vX.Y.Z.zip`** from [Releases](../../releases) and extract it to a folder of yours, e.g.
+   `C:\Games\Mikado`. Avoid synced folders (OneDrive) and `Program Files`.
+2. **Put the game in a folder**: the decrypted `.3ds` ROM and, in the same folder, the v1.2.0 update `.cia` and the
+   DLC `.cia` (also decrypted; the update is recommended, the DLC is optional).
+   **Japanese voices:** the *undub*-patched ROM works the same (it's the ROM the port was tested with).
+3. **Open `SMTIV_PC.exe`** (double-click). The first time it opens straight on the **Install** tab:
+   1. **What to install**: pick one of the 9 options (below).
+   2. **The game**: click **Choose ROM...**; it checks that it's the right, decrypted ROM and that the update and
+      DLC are in the folder.
+   3. **PC check**: it checks what the option needs (Rust, MSYS2's C compiler, Git, Python, Vulkan, `winget`,
+      Windows' `curl`/`tar`, an NVIDIA RTX card for DLSS) and marks what's ready and what will be installed.
+   4. **Install**: installs what's missing with `winget`, downloads the HD textures, builds the game (20 to 40
+      minutes the first time, with a progress bar) and sets up the parts picked. If something goes wrong, it says what
+      to do and opens the log. Windows may ask for permission.
+4. Done: the **PLAY** button starts the game. Next time, just open `SMTIV_PC.exe` again. In game, **Esc** opens
+   Zakuro's menu. To change options later, go back to the **Install** tab and install again (only what's missing is
+   done).
 
-| Opção | Jogo base + update + DLCs | Texturas HD | Tradução PT-BR | NVIDIA DLSS | Ícones novos + Exit Game |
+The launcher speaks English, Portuguese and Spanish (top right).
+
+| Option | Base game + update + DLC | HD textures | PT-BR translation | NVIDIA DLSS | New icons + Exit Game |
 |---|:-:|:-:|:-:|:-:|:-:|
-| 1. Apenas o jogo | ✔ | | | | |
-| 2. Jogo + Texturas HD | ✔ | ✔ | | | |
-| 3. Jogo + Tradução | ✔ | | ✔ | | |
-| 4. Jogo + Texturas HD + Tradução | ✔ | ✔ | ✔ | | |
-| 5. Jogo + DLSS | ✔ | | | ✔ | |
-| 6. Jogo + Texturas HD + DLSS | ✔ | ✔ | | ✔ | |
-| 7. Jogo + Novas Implementações | ✔ | | | | ✔ |
-| 8. Jogo + Texturas HD + Novas Implementações | ✔ | ✔ | | | ✔ |
-| 9. Tudo | ✔ | ✔ | ✔ | ✔ | ✔ |
+| 1. Just the game | ✔ | | | | |
+| 2. Game + HD textures | ✔ | ✔ | | | |
+| 3. Game + translation | ✔ | | ✔ | | |
+| 4. Game + HD textures + translation | ✔ | ✔ | ✔ | | |
+| 5. Game + DLSS | ✔ | | | ✔ | |
+| 6. Game + HD textures + DLSS | ✔ | ✔ | | ✔ | |
+| 7. Game + new features | ✔ | | | | ✔ |
+| 8. Game + HD textures + new features | ✔ | ✔ | | | ✔ |
+| 9. Everything | ✔ | ✔ | ✔ | ✔ | ✔ |
 
-O que vem no port e o que é baixado:
+What ships with the port and what is downloaded:
 
-- **Incluídos no zip**: a tradução PT-BR v1.0 da **Equipe Amala** (`translations\Shin Megami Tensei IV PT-BR v1.0`,
-  com os créditos completos em `Leia isso.txt`), as DLLs do **NVIDIA DLSS** (Streamline SDK 2.14.16, em
-  `third_party\streamline\bin\x64`, com as licenças da NVIDIA) e os pacotes de ícones Xbox / PlayStation
+- **In the zip**: the PT-BR v1.0 translation by **Equipe Amala** (`translations\Shin Megami Tensei IV PT-BR v1.0`,
+  full credits in its `Leia isso.txt`), the **NVIDIA DLSS** DLLs (Streamline SDK 2.14.16, in
+  `third_party\streamline\bin\x64`, with NVIDIA's licenses) and the Xbox / PlayStation icon packs
   (`tools\padicons\packs`).
-- **Baixado pelo instalador**: o pacote de texturas **SMT IV HD 1.3** (652 MB, Google Drive), as ferramentas de build
-  (pelo `winget`) e o recompilador [3dsrecomp](https://github.com/fearkov/3dsrecomp).
-- O DLSS só funciona em placas NVIDIA RTX; em outras placas o instalador avisa e o jogo usa a resolução interna.
-- `SMTIV_PC.exe --install <1-9>` instala direto com a opção do número.
+- **Downloaded by the installer**: the **SMT IV HD 1.3** texture pack (652 MB, Google Drive), the build tools (with
+  `winget`) and the [3dsrecomp](https://github.com/fearkov/3dsrecomp) recompiler.
+- DLSS only works on NVIDIA RTX cards; on other cards the installer says so and the game uses the internal resolution.
+- `SMTIV_PC.exe --install <1-9>` installs straight away with that option.
 
-### Instalação manual (avançado)
+### Manual install (advanced)
 
-O que o instalador faz, para quem prefere a linha de comando: [Rust](https://rustup.rs) com a toolchain
-`stable-x86_64-pc-windows-gnu`, o GCC do MinGW-w64 (MSYS2 `mingw-w64-ucrt-x86_64-gcc`, em `C:\msys64\ucrt64\bin`), git
-e Python 3; então, nesta pasta:
+What the installer does, for those who prefer the command line: [Rust](https://rustup.rs) with the
+`stable-x86_64-pc-windows-gnu` toolchain, MinGW-w64 GCC (MSYS2 `mingw-w64-ucrt-x86_64-gcc`, in
+`C:\msys64\ucrt64\bin`), git and Python 3; then, in this folder:
 
 ```
-cargo build-game "C:\caminho\Shin Megami Tensei IV.3ds"
+cargo build-game "C:\path\Shin Megami Tensei IV.3ds"
 cargo build --release --manifest-path launcher\Cargo.toml
 ```
 
-`Build Mikado.bat` faz o mesmo e copia o `SMTIV_PC.exe` para esta pasta. O pacote HD também pode ser ligado com
-`powershell -ExecutionPolicy Bypass -File tools\install_hd_pack.ps1 -Pack "C:\caminho\SMT IV HD 1.3"`, e os ícones
-gerados com `python -I tools\padicons\make_icons.py "<rom.3ds>" "<pasta do pacote HD ou ->"
-tools\padicons\packs\Xbox_UI.pak tools\padicons\packs\PS4_UI.pak mods\00040000000E5C00\icons`.
+`Build Mikado.bat` does the same and copies `SMTIV_PC.exe` to this folder. The HD pack can also be linked with
+`powershell -ExecutionPolicy Bypass -File tools\install_hd_pack.ps1 -Pack "C:\path\SMT IV HD 1.3"`, and the icons made
+with `python -I tools\padicons\make_icons.py "<rom.3ds>" "<HD pack folder or ->" tools\padicons\packs\Xbox_UI.pak
+tools\padicons\packs\PS4_UI.pak mods\00040000000E5C00\icons`.
 
 ## Launcher
 
-O `SMTIV_PC.exe` (código em `launcher\`) é o instalador e o launcher, no mesmo formato do launcher do Monado
-(Xenoblade), em português, inglês ou espanhol:
+`SMTIV_PC.exe` (code in `launcher\`) is the installer and the launcher, in the same style as Monado's (Xenoblade)
+launcher:
 
-| Aba | O que tem |
+| Tab | What it has |
 |---|---|
-| **Gráficos** | ajuste rápido (Mais FPS = 720p / Equilibrado = 1080p / Mais qualidade = 4K), tela cheia, tamanho da janela (automático, 720p, 1080p, 1440p, 4K), resolução interna (720p = 3x 1200x720, 1080p = 5x 2000x1200, 1440p = 6x 2400x1440, 4K = 9x 3600x2160, ou multiplicador de 1x a 9x), filtro, formato da tela de cima (5:3 / 16:9 / 21:9, que liga o código de widescreen), **upscaler NVIDIA DLSS** (modo, modelo, aviso de DLLs faltando com botão para copiá-las, e se a GPU é suportada), disposição das telas e tamanho/posição da tela de baixo, FPS 30/60/120, V-Sync, FPS na barra de título; avançado: GPU, pacotes de texturas, Vulkan/OpenGL e **Pré-compilar shaders** |
-| **Controles** | ícones dos botões (automático / Xbox / PlayStation / 3DS), controle conectado, teclas e botões do controle de cada botão do 3DS (clique e aperte), restaurar padrões. **Os ícones dos prompts seguem as atribuições**: com o X do 3DS no botão de baixo, o prompt X mostra A (Xbox) / × (PS); o launcher refaz os ícones ao salvar ou jogar |
-| **Áudio e idioma** | volume, sem som, idioma do sistema do 3DS, idioma do launcher |
-| **Traduções** | as traduções em `translations\`, qual usar (ou nenhuma), instalar (copiar uma pasta), preparar (também automático no JOGAR), créditos da tradução |
-| **Mods** | pacotes de textura (ligar/desligar), instalar pacote HD, gerar os ícones Xbox/PS a partir dos `.pak`, melhorias e cheats (multiplicadores, Easy Recruit, alinhamento...) |
-| **Instalação** | as 9 opções de instalação, a ROM, a verificação do PC, a instalação com progresso e log, e os créditos e licenças |
+| **Graphics** | quick preset (More FPS = 720p / Balanced = 1080p / More quality = 4K), fullscreen, window size (auto, 720p, 1080p, 1440p, 4K), internal resolution (720p = 3x 1200x720, 1080p = 5x 2000x1200, 1440p = 6x 2400x1440, 4K = 9x 3600x2160, or a 1x to 9x multiplier), filter, top screen shape (5:3 / 16:9 / 21:9, which turns on the widescreen code), **NVIDIA DLSS upscaler** (mode, model, missing DLLs warning with a button to copy them, and whether the GPU is supported), screen layout and the bottom screen's size/position, FPS 30/60/120, V-Sync, FPS in the title bar; advanced: GPU, texture packs, Vulkan/OpenGL and **Precompile shaders** |
+| **Controls** | button icons (auto / Xbox / PlayStation / 3DS), connected controller, keys and controller buttons for each 3DS button (click and press), restore defaults. **The prompts' icons follow the bindings**: with the 3DS's X on the bottom button, the X prompt shows A (Xbox) / × (PS); the launcher remakes the icons when saving or playing |
+| **Audio and language** | volume, mute, the 3DS system language, the launcher's language |
+| **Translations** | the translations in `translations\`, which one to use (or none), install (copy a folder), prepare (also automatic on PLAY), the translation's credits |
+| **Mods** | texture packs (on/off), install the HD pack, make the Xbox/PS icons from the `.pak` files, enhancements and cheats (multipliers, Easy Recruit, alignment...) |
+| **Install** | the 9 install options, the ROM, the PC check, the install with progress and log, and the credits and licenses |
 
-**JOGAR** salva os ajustes e, quando há variantes de shader novas, primeiro as pré-compila (barra de progresso, com
-**Pular**). O jogo grava as variantes que encontra (estado do PICA200, sem dados do jogo) em
-`cache\zakuro\pipelines\00040000000E5C00.seed`; `mikado.exe <rom> --precompile` as compila no cache do Vulkan. Também:
-**Salvar ajustes**, **Valores padrão**, **Criar relatório** (logs + configurações em `reports\`, sem saves) e **Sair**.
+**PLAY** saves the settings and, when there are new shader variants, precompiles them first (progress bar, with
+**Skip**). The game records the variants it meets (PICA200 state, no game data) in
+`cache\zakuro\pipelines\00040000000E5C00.seed`; `mikado.exe <rom> --precompile` compiles them into Vulkan's cache.
+Also: **Save settings**, **Defaults**, **Make report** (logs + settings in `reports\`, no saves) and **Exit**.
 
-## Onde ficam os dados
+## Where the data lives
 
-Tudo fica dentro da pasta do projeto (instalação portátil, marcada pelo arquivo `.mikado`), nada em `%APPDATA%`:
+Everything stays inside the project folder (a portable install, marked by the `.mikado` file), nothing in `%APPDATA%`:
 
-| Pasta | Conteúdo |
+| Folder | Contents |
 |---|---|
-| `config\settings.toml` | configurações (FPS, V-Sync, resolução, layout, ícones, controles) |
-| `save\` | saves do jogo (`save\user\savedata`), save states, cheats, logs |
-| `mods\00040000000E5C00\` | pacote HD (`textures\hd`, uma junção para a pasta do pacote) e ícones (`icons\xbox`, `icons\playstation`) |
-| `cache\` | shaders compilados |
+| `config\settings.toml` | settings (FPS, V-Sync, resolution, layout, icons, controls) |
+| `save\` | game saves (`save\user\savedata`), save states, cheats, logs |
+| `mods\00040000000E5C00\` | HD pack (`textures\hd`, downloaded by the installer or a junction to the pack's folder) and icons (`icons\xbox`, `icons\playstation`) |
+| `cache\` | compiled shaders |
 
-Para fazer backup dos saves, copie a pasta `save`. Nenhuma dessas pastas vai para o repositório (`.gitignore`).
+To back up your saves, copy the `save` folder. None of these folders go into the repository (`.gitignore`).
 
-## Controles
+## Controls
 
-Xbox, PlayStation e outros controles funcionam (mapeamento posicional: o A do 3DS é o botão da direita). Teclado:
-A/B/X/Y = X/Z/S/A, L/R = Q/W, Start/Select = Enter/Backspace, direcional = setas, Circle Pad = I/J/K/L, toque = mouse.
-F7/L3 tela de baixo, F9 layout, F10 troca de tela, F11 tela cheia, F5/F8 salvar/carregar estado, Tab acelerar.
+Xbox, PlayStation and other controllers work (positional mapping: the 3DS's A is the right button). Keyboard:
+A/B/X/Y = X/Z/S/A, L/R = Q/W, Start/Select = Enter/Backspace, D-pad = arrows, Circle Pad = I/J/K/L, touch = mouse.
+F7/L3 bottom screen, F9 layout, F10 swap screens, F11 fullscreen, F5/F8 save/load state, Tab fast-forward.
 
-## Estado
+## Status
 
-Veja [`docs/dev/HANDOFF.md`](docs/dev/HANDOFF.md) para o que foi verificado no jogo e o que não foi.
+See [`docs/dev/HANDOFF.md`](docs/dev/HANDOFF.md) for what was checked in game and what wasn't.
 
-## Créditos e licença
+## Credits and license
 
-- **Shin Megami Tensei IV** © ATLUS / SEGA. *Shin Megami Tensei* é marca da Atlus. O ícone do `SMTIV_PC.exe` é a arte
-  oficial de *Shin Megami Tensei IV* © ATLUS. Projeto de fãs, sem relação com Atlus, SEGA, Nintendo ou NVIDIA.
-- **Port**: smt4-recomp (felip / Invictus-potens, MIT), Zakuro e 3dsrecomp (fearkov).
-- **NVIDIA DLSS**: este programa usa o NVIDIA DLSS SDK e o NVIDIA Streamline SDK 2.14.16 © NVIDIA Corporation. NVIDIA,
-  RTX e DLSS são marcas da NVIDIA Corporation. Licenças em `third_party\streamline` (`license.txt`,
+- **Shin Megami Tensei IV** © ATLUS / SEGA. *Shin Megami Tensei* is a trademark of Atlus. The `SMTIV_PC.exe` icon is
+  official *Shin Megami Tensei IV* art © ATLUS. A fan project, not affiliated with Atlus, SEGA, Nintendo or NVIDIA.
+- **Port**: smt4-recomp (felip / Invictus-potens, MIT), Zakuro and 3dsrecomp (fearkov).
+- **NVIDIA DLSS**: this program uses the NVIDIA DLSS SDK and the NVIDIA Streamline SDK 2.14.16 © NVIDIA Corporation.
+  NVIDIA, RTX and DLSS are trademarks of NVIDIA Corporation. Licenses in `third_party\streamline` (`license.txt`,
   `3rd-party-licenses.md`, `bin\x64\nvngx_dlss.license.txt`).
-- **Tradução PT-BR v1.0**: **Equipe Amala**. Líder do projeto: Zeros7. Tradução: AceDefective, alliekya, Castaway,
-  flancatto, Guin, Haikiryu, Silver, Syn, Tequila Sunset, Vic, xtremegat. Revisão: deuce, ElevenWAV Violeta, Hyan,
-  JackieDesgrace, Nicki Wazolski, Nova, Verhalt, zix65. Edição de imagens e vídeo: ElevenWAV Violeta, Zeros7. Testes,
-  colaboradores e o Discord da equipe: `Leia isso.txt`, na pasta da tradução.
-- **Texturas HD**: pacote SMT IV HD 1.3 (formato Citra / Azahar), dos seus autores.
-- **Ícones Xbox / PlayStation**: pacotes Xbox_UI.pak e PS4_UI.pak do GameBanana, dos seus autores.
+- **PT-BR translation v1.0**: **Equipe Amala**. Project lead: Zeros7. Translation: AceDefective, alliekya, Castaway,
+  flancatto, Guin, Haikiryu, Silver, Syn, Tequila Sunset, Vic, xtremegat. Review: deuce, ElevenWAV Violeta, Hyan,
+  JackieDesgrace, Nicki Wazolski, Nova, Verhalt, zix65. Image and video editing: ElevenWAV Violeta, Zeros7. Testers,
+  collaborators and the team's Discord: `Leia isso.txt`, in the translation's folder, and [`CREDITS.md`](CREDITS.md).
+- **HD textures**: the SMT IV HD 1.3 pack (Citra / Azahar format), by its authors.
+- **Xbox / PlayStation icons**: the Xbox_UI.pak and PS4_UI.pak packs from GameBanana, by their authors.
 - **Vulkan headers**: Khronos (Apache-2.0 / MIT).
 
-Créditos completos de todo conteúdo de terceiros em [`CREDITS.md`](CREDITS.md); as fontes e licenças, em [`NOTICE.md`](NOTICE.md); mudanças em arquivos de terceiros, em
-[`docs/UPSTREAM.md`](docs/UPSTREAM.md). Licença MIT ([`LICENSE`](LICENSE)) para o código deste projeto.
+Full credits for all third-party content are in [`CREDITS.md`](CREDITS.md); sources and licenses in
+[`NOTICE.md`](NOTICE.md); changes to third-party files in [`docs/UPSTREAM.md`](docs/UPSTREAM.md). MIT license
+([`LICENSE`](LICENSE)) for this project's code.
